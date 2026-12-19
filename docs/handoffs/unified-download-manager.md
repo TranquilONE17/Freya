@@ -4,6 +4,8 @@ Read the [Foundation 2.0 addendum](../foundation/unified-download-manager.md) fi
 
 **Scope update** · [Implement Jellyfin and verify playback](#jellyfin-implementation-and-live-acceptance) alongside Downloads. Existing media playback can proceed before any torrent adapter is enabled.
 
+**Media requests** · [Implement library-first movie and TV requests](#library-first-movie-and-tv-requests) alongside the Jellyfin integration. Include missing-episode selection and a verified ready-to-watch notification in the live demonstration.
+
 ## 1. Locate the live system and protect it
 
 - Identify the active desktop and mobile launchers, imports, environment, revision, uncommitted changes, data roots, migrations, tests, services and jobs. Determine whether both clients reach the same Core. Preserve ongoing transfers, renders, pairing, microphone settings and remote access.
@@ -176,6 +178,50 @@ If physical access is unavailable, run every other check and give the owner one 
 Disable new import dispatch, reconcile pending copies, stop only test playback, remove only confirmed test fixtures and restore affected settings selectively. Preserve original media, seeding data, user history and unrelated routes. Never automatically uninstall a pre-existing server. Provide rollback steps for a new installation and any private proxy changes.
 
 Return the installed version and startup mode, anonymized library counts, effective permissions, private connection method, Media navigation, actual playback modes, resume offsets, import outcomes and a pass/fail/pending table. Identify any sign-in, consent or physical test still needed. Keep the report private.
+
+## Library-first movie and TV requests
+
+Implement the following end-to-end workflow in the same desktop, mobile and chat service. It depends on the Jellyfin acceptance checks above. If live prerequisites are missing, build and test the orchestration with isolated fixtures and report the exact remaining live checks.
+
+### 1. Understand the request locally
+
+- Support “Do I have this movie?”, “Play this movie”, “Get this movie if missing and notify me”, “Get season 2” and “Get episodes 3 to 5”. Let users set a standing preference for title-only requests. Without that preference a lookup or play intent cannot silently authorize a download. An explicit acquisition request can run without repeated confirmations within its approved scope.
+- Parse title, year, language, edition, series and episode range. Track confidence and stable provider IDs where available. Ask one concise question for remakes, ambiguous titles, unspecified series scope or conflicting editions. Do not assume a request for a show means all seasons, specials or future episodes. Keep future episode monitoring a separate opt-in rule.
+
+### 2. Check the live library before searching externally
+
+- Query only the linked user’s allowed Jellyfin libraries, including alternate titles and versions. Use local identifiers before title matching. Check playable sources, permissions and resume state. A local hit returns Play or Resume immediately with no external title disclosure, torrent query, new job or repeat import.
+- A timeout, stale scan, unavailable disk, inaccessible item or failed authorization is not proof of absence. Retry eligible transient failures within bounds or report the blocker. Verify pending imports and authorized in-flight jobs. Never reveal another household member’s private holdings or use acquisition to bypass parental restrictions.
+- For TV, derive the requested episode set using trustworthy episode ordering and permitted metadata. Compare against actual episodes with media sources, not just a series or season entry. Handle combined episodes, missing numbers and specials explicitly. If the episode list is unknown, show partial status until resolved. For an ongoing season, identify the aired-through date and label coverage accordingly.
+
+### 3. Acquire only eligible missing items
+
+- Once absence is established, resolve permitted catalog metadata and search only configured distribution sources authorized for the requested content. External queries disclose viewing interests. Respect the user’s source and privacy grants. Never forward viewing history, account tokens or unrelated requests. Treat a catalog match, search result, popularity or streaming entitlement as insufficient evidence of permission to download a file.
+- Provide a setup page for allowed sources, maximum bytes per request, free-space reserve, quality ceiling, preferred audio, subtitles, destination audience, schedule and network rules. Default to zero spending. Enforce existing metadata-discovery, upload, VPN, scanning and approval policies. Allow automatic selection under an explicit request or valid standing rule when all requirements are met. Ask only about unresolved decisions. Never purchase media or bypass access controls.
+- Rank by exact release and coverage, authorized provenance, playback compatibility, preferences, storage and availability. Do not silently substitute a remake, dubbed version, lower quality than required or a full series pack. Select only missing files and account for unavoidable extra bytes. If no eligible source exists, explain the outcome. Offer a separately approved watchlist or an official viewing link where available. Never claim an unavailable title is queued for acquisition.
+- Recheck Jellyfin, pending imports, policy and exact identity immediately before dispatch. Reserve a unique request by user, server, target library, canonical item, edition and episode scope. Deduplicate overlapping requests at episode level. Bind to the existing download manager job identifiers and follow the verified import path above. Never double-submit after reconnect or restart. Cancelling one request must not destroy another authorized request’s work or remove existing media.
+- Optional [Seerr](https://docs.seerr.dev/) integration can supply request and catalog features if approved and compatible. Verify the installed API and its external data flows. Keep the live Jellyfin check authoritative. Do not require Seerr or activate a second automatic downloader. If an existing external service already owns an acquisition, reconcile that request and prevent duplicate dispatch.
+
+### 4. Report progress and readiness
+
+Show a Requests view linked from Media and Downloads. Include Checking library, Needs clarification, Searching, Waiting for approval, Downloading, Verifying, Importing, Indexing, Partially available, Ready, Unavailable, Failed and Cancelled. Show a specific next action for blocked jobs and a scoped count for series. Persist request state separately from transfer state.
+
+Before marking Ready, recheck the requesting user's access, exact title or episode identity and a usable playback source in Jellyfin. Validate playback negotiation and an authorized short media probe where supported without modifying watch history. Block false success on missing files or failed playback. If automated verification is unavailable, show Indexed, playback unverified. Use one durable notification key per user, request and completion revision. Suppress duplicate completion alerts from child transfers and index refreshes. Send a private Ready to watch event with Play or Resume. Resolve links under the current account when tapped. Use generic lock-screen wording by default. Test notification delivery while the phone is locked. If only in-app alerts work, retain unread events and clearly report background push as pending.
+
+### 5. Acceptance tests for the PC session
+
+| Scenario | Expected evidence |
+|---|---|
+| Existing movie with a saved playback position | Correct Resume action and zero external search, download or import calls |
+| Two releases with the same title | One disambiguation question before acquisition |
+| Missing movie available from an approved fixture source | One job, verified import, one user-visible alert and working Play on mobile |
+| Season containing episodes 1 and 3 of four | Only 2 and 4 requested. No season-ready alert until all four are playable |
+| Offline server, restricted profile, unresolved numbering or no eligible source | Truthful distinct states, no unauthorized acquisition or private title disclosure |
+| Simultaneous mobile and desktop requests, restart during indexing, repeated events | One transfer per missing item and one final notification |
+| Scanner failure, revoked access, broken media source or cancellation | No Ready alert or unauthorized playback |
+| Phone offline, then reconnects over cellular | Same request history, one unread event and authenticated playback from the correct library |
+
+Run the full path with harmless generated media and a controlled local source. Include one real desktop-to-phone playback check where accessible. Report actual results for lookup, missing-only selection, import, background notification, mobile playback and failure recovery separately. Do not use an arbitrary public movie download as a test.
 
 ## Implementation references
 
