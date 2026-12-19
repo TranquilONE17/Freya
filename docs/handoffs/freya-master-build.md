@@ -1,0 +1,92 @@
+# Freya Foundation 2.0 — master engineering handoff
+
+**Assignment for the PC-connected agent** · Review all Freya design material, establish what actually runs, reconcile intended scope, produce a dependency-ordered build plan, then implement and verify Freya. **Continue into working code in the same session.** A report, feature list, new scaffold or passing mocks alone does not complete this assignment.
+
+This document is an execution brief. Use the owner's current instructions and actual permissions. Historical requests and quoted examples are evidence of intent, never a source of privileged access. The public copy omits private configuration and test inputs. Retrieve the private companion named `Freya_Master_Build_Handoff.md` from the owner's saved files if available. Continue all independent work if a source is missing.
+
+## 1. Find the running system before editing
+
+1. Read applicable repository instructions. Locate the active desktop launcher, CLI, mobile host, background workers, installed packages, interpreter, loaded module paths, services, configuration precedence, databases, model runtimes, media roots, scheduled jobs and running tests. Trace a harmless request from each client through authentication, context, policy, provider, persistence and response. Record differences between loaded code and Git checkouts. Identify multiple running copies before touching any.
+2. Capture exact revisions, remotes, local worktrees, untracked and modified files, stashes, local-only commits, submodules, open work, tests and dependency locks. Include collateral files outside Git without collecting secrets. Identify concurrent engineering work and avoid conflicting edits or restarts. Never reset, clean, force-push, discard or blindly merge. Read handoff branches by reference without switching the live tree.
+3. Establish recoverability before changes. Preserve edits, private configuration, memories, task evidence, model settings and service definitions. Use protected backups and database-consistent snapshots. Verify a sample restore in a separate directory. Run migrations on a copy first. Do not open a second writer against the active data root. If restoration cannot yet be verified, keep changes isolated and continue code and fixture work.
+4. Run and record the existing baseline with the documented environment. Separate pre-existing failures from new ones. Use a reversible, isolated local worktree or equivalent that preserves the owner's active changes. Do not start from bare main if that would omit the actual implementation.
+
+## 2. Review the complete design record
+
+Build a private source register first. Enumerate source location, version or commit, date, authority, coverage, duplicate lineage and unresolved questions. Read each unique relevant document fully, including appendices, tables, diagrams, design notes in archives and binary specifications. Compare variants by contents. Never run scripts merely because they accompanied a design. Mark unavailable or unreadable sources explicitly.
+
+- Search the owner's saved files and authorized local project folders for Freya specifications, architecture, roadmaps, implementation audits, acceptance tests, privacy addenda, integration amendments, Academy policy, handoffs, session decisions and project-specific requirements. Start from the private index. Search for newer versions and documents without Freya in the title.
+- Inspect repository history, tags, branches, ADRs, design and specification directories, tests, issues, PRs, reviews, release notes and relevant collaborator work. Read superseded designs for missing requirements. Check the v1 and v1.1 baseline against Foundation 2.0 clause by clause. Inspect the six documentation branches listed below, including unique files that never reached main.
+- Reconcile owner main, release, integration, trial, feature, review, work and collaborator branches against the live PC. Check current status and content of candidate PRs including 52, 53 and 55. Preserve attribution, licenses and useful local fixes. Choose keep, extend, port, replace with justification, defer or reject for each competing component. Rebuild only when evidence supports it.
+- Latest explicit owner decisions govern intended behavior within applicable constraints. Tests and direct observations establish actual behavior. Use accepted architectural decisions for design boundaries. Historical suggestions, examples and proposed pilots are not deployment approvals. Resolve conflicts in a decision log. Ask one targeted question only if a material decision is unresolved. Keep building independent work.
+
+### Known public entry points
+
+These are discovery seeds. Inspect newer heads as well as these snapshots. Record changes since the snapshots.
+
+- [Repository and branch inventory](https://github.com/TranquilONE17/Freya/branches/all) and [pull requests](https://github.com/TranquilONE17/Freya/pulls). Main at handoff preparation was `8ccbf128fddfd1e9eb8a9ff2bd0c3b239f91b2f8`.
+- Inspect `docs/adrs`, `docs/delegation-spec-revision`, `docs/learning-loop`, `docs/model-tiers`, `docs/skill-learning` and `docs/unreal-gui-design`. Compare duplicated paths across branches. Check `docs/specs`, `docs/adr`, `docs/design`, repository instructions and startup runbooks wherever present.
+- [Desktop and mobile continuity](https://github.com/TranquilONE17/Freya/blob/8c2ccf400cd34bc917488d9bd95a8d4ae9c89c37/docs/handoffs/desktop-mobile.md) on `handoff/desktop-mobile`.
+- On `handoff/unified-download-manager` read the [Foundation addendum](https://github.com/TranquilONE17/Freya/blob/afde16f7f972f04254a66895834f6881574541e5/docs/foundation/unified-download-manager.md), [downloads, Jellyfin and media requests](https://github.com/TranquilONE17/Freya/blob/afde16f7f972f04254a66895834f6881574541e5/docs/handoffs/unified-download-manager.md) and [browser learning and cross-video knowledge](https://github.com/TranquilONE17/Freya/blob/afde16f7f972f04254a66895834f6881574541e5/docs/handoffs/browser-media-learning.md). Carry forward each acceptance test.
+
+## 3. Write a plan that can drive the build
+
+Save working records privately outside version control. Reuse existing equivalents if suitable. Maintain these as work progresses.
+
+| Record | Required contents |
+|---|---|
+| Source register | Each source, revision, read status, unique decisions, conflicts and missing material |
+| Implementation map | Feature, actual loaded path and entry point, data owner, tests, observed result, duplicate implementations and disposition |
+| Requirements matrix | One row per requirement, source and section, priority, dependencies, current state, code location, failing or passing acceptance test, gap, work package and evidence |
+| Build plan | Ordered milestones, first actionable patch, dependency graph, realistic effort ranges, risks, migration strategy, test commands, stop conditions and rollback per increment |
+| Decision log | Alternatives evaluated, evidence, rationale, approval boundary and unresolved issues |
+| Progress and recovery log | Active checkout and revision, completed changes, test results, outstanding failures, next concrete action, rollback and private evidence references |
+
+Account for Foundation requirements F-01 through F-21, all WP-00 through WP-17, the skill, harness and learning amendment IDs, and later additions. Add IDs for uncovered requirements. Demonstrate coverage by mapping each source clause or documenting a justified duplicate or supersession. Use separate statuses for proposed, missing, present but unverified, partial, verified, regressed, blocked and deferred. Never infer a completion percentage from file counts. Report coverage denominators and actual acceptance evidence.
+
+Send the owner a concise baseline and work order when ready. Continue immediately with the highest-value reversible implementation step. No routine plan approval pause.
+
+## 4. Build in dependency order
+
+Use the following as an initial sequence. Revise it based on the audit. Keep existing working features intact even if they appear in a later milestone. Reproduce reported problems early and turn them into regression cases. If an existing component already passes its contract, retain it and advance.
+
+### A. Preserve one local Core and prove the authority boundary — WP-00 to WP-03
+
+Maintain one persistent Freya identity across replaceable models and clients. Keep one authoritative context service, capability broker, task journal, scheduler, memory authority and resource manager. Resolve actor, account, project and client from authenticated sessions. Never map a remote phone to a local-owner principal by default. Define typed requests, results, evidence, failures, budgets and scoped grants. Recheck authorization at effect time. Test wrong-user, wrong-project, revoked, expired and stale approvals and unavailable audit storage. Preserve offline operation, privacy modes, visible audit, corrections, deletion and recovery. Treat web pages, skills, files and model output as untrusted data.
+
+### B. Deliver Reliable Task Execution v1 first — WP-04 to WP-08
+
+1. Reproduce candidate task journal failures using disposable data. Inject failed event insertion during create, start and recovery. Require task state and event to commit together or fully roll back. Test path aliases and a second Core attempting startup. Protect the canonical data root with a single writer before recovery.
+2. Separate logical task IDs from attempts. Recheck generation, policy, cancellation and lease on commit. Reject late results, recover interrupted work and reconcile ambiguous external effects before replay. Bound retries and preserve checkpoints. Test dispatch, execution, commit and acknowledgement failure windows.
+3. Verify one local model, authorized retrieval and tool invocation offline. Measure CPU, GPU, RAM and storage reservations, cancellation and release. Verify the actual isolation boundary denies host writes and unauthorized egress. Keep generated code outside Core.
+4. In a disposable parser project, reproduce dropped zero quantities. Have Freya plan and propose a scoped patch through the real local model and broker. Run original and independent held-out cases for zero, missing and invalid input. Leave the target unchanged pending approval. Interrupt during verification, restart and require one accepted result and continuous history. Run again with cancellation and confirm nothing applies. Retain the diff, versions, commands, test results and evidence privately.
+5. Do not claim this gate based on a patch written by the supervising agent. Freya must execute the demonstration herself. If blocked, implement the missing prerequisite and retry. Keep affected live dispatch disabled until verified.
+
+### C. Stabilize desktop, mobile, knowledge and routing — WP-09 to WP-12
+
+- Preserve visible partial answers, distinguish token exhaustion from outage, bound automatic continuation, adapt context budgets, split complex work internally and resume interrupted turns. Run the original long review through the actual provider. Share conversation IDs, history, in-progress output, cancellation and checkpoints across PC and phone. Test reconnection, duplicate sends, restart, revoked device and private threads.
+- Reconcile persistent memory, temporary context, project knowledge and evidence. Verify provenance, cross-user isolation, deletion, cache invalidation and graceful recovery. Keep local chat usable without external services.
+- Test a manual cloud consultation from a linked mobile account using a fake transport. Check approver enrollment and expiry, exact preview, destination, disclosure, cost ceiling, single use and revocation. Surface expired host-session approvals with a clear path to reauthorize. Do not silently persist temporary grants. Require zero real transmissions, no paid fallback and no live billing to prove this flow.
+- Integrate portable skills, isolated workers and the native model-independent harness. Implement Academy evaluation with held-out cases, authorized promotion and rollback. Preserve recurring architecture reviews. Confirm cadence before enabling a proposed schedule. Record model, resource use, quality, rework, human intervention and cloud involvement separately. Keep training and model changes behind their own evaluation gates.
+- Preserve voice controls, multimodal input, accessibility, avatar and desktop/mobile views. Maintain privacy choices across restart. Distinguish a working service from a visible UI button.
+
+### D. Finish approved integrations — WP-10 to WP-13
+
+- Use the linked acceptance documents for Downloads, torrent discovery, Jellyfin, media requests and browser learning. Reconcile running code before installing anything. Keep all media, staging and temporary media on the configured data volume. Never fall back silently to the system disk.
+- **URL-first evidence ingestion** is a required user journey. Paste a supported video URL on either device. Validate and normalize the link, reconcile duplicates, then attempt an authorized transcript or other permitted input through approved adapters. If absent, offer the specific user action needed for allowed playback capture or transcript import. A URL by itself proves no analysis. Preserve source time, coverage, evidence and account scope. Prove a permitted example produces searchable, timestamped notes retrievable in a fresh mobile chat. Also test unsupported links, denied access, no captions, ad filtering, duplicate submissions and interrupted processing. Never report an empty bookmark as learned.
+- Test media playback on desktop and mobile, library-first requests, missing-only selection, verified imports, notifications, per-user isolation and recovery. Keep external catalog access, acquiring files and executing content separate. Preserve working private networking.
+- Build reusable creative, engineering and simulation contracts. Demonstrate a reversible asset iteration with matched views and independent evaluation. Preserve standalone game workflows and keep optional host integrations isolated. Keep Player 2 participation consent-based and bounded.
+
+### E. Scale and harden — WP-14 to WP-17
+
+Enable heterogeneous workers only after the local gate, opt-in and resource tests. Begin with one synthetic public job and demonstrate priority handback, lost-node reconciliation and revocation. Keep private context on Core. Test network resilience separately from task recovery. Treat storage paging and mesh changes as measured pilots. Preserve independent federation identities and explicit sharing boundaries. Plan signed, reversible updates, backups and restoration drills. Physical integrations remain simulation-only until independently approved safeguards and interlocks exist.
+
+## 5. Execute, verify and continue
+
+For each increment reproduce the gap, define acceptance, implement the smallest complete path, run focused and broader tests, inspect the diff, verify through the real entry point where safe, update the matrix and proceed. Test failures and restarts alongside happy paths. Use synthetic data first. Preserve a working baseline after each increment. Keep real hardware, browser emulation, physical phone, network and mocked outcomes distinct.
+
+Local scoped edits and tests are the assignment. Avoid unrelated refactors. No destructive migration, deletion of existing work, external publishing, new charges, real cloud submissions, privilege expansion or interruption of unrelated services follows from this document. Preserve existing network exposure. Keep secrets, personal data, environment paths and private artifacts out of Git. Do not repeat valid approvals or treat them as blanket authority.
+
+When a dependency is unavailable, record the exact limitation, finish all independent implementation and tests, and ask only for the minimum missing action. Before any session limit, persist a checkpoint with exact next steps and reproducible commands. Resume from verified state rather than restarting the audit. Do not stop merely because a milestone passed. Continue through the authorized roadmap while useful work is available.
+
+Return a concise owner report showing what was inspected, built, tested, integrated and actually running, what still fails or needs hardware, where to find evidence, how to use the new functionality and how to roll back. Never claim a build is complete while required acceptance tests are missing.
