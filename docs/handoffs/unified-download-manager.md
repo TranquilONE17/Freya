@@ -39,6 +39,44 @@ Resolve repository, release tag and exact asset ID through the supported API. Sh
 
 Support public and already-authorized gated model and dataset repositories. Resolve branch or tag to a commit, enumerate files and let the user choose variants, quantizations or complete shard sets. Validate index references, missing shards, total size, license and destination before transfer. Use least-privilege local credentials only where required. Avoid a hidden duplicate cache on the system disk. Verify the effective locations and whether the chosen client supports progress, pause and offline tests. Disable implicit model execution and remote code.
 
+### Torrent discovery and safety assessment
+
+Implement this as part of Downloads on both clients. Begin with read-only catalog adapters and deterministic offline fixtures. Browsing must work without a running torrent client. Deliver a working vertical slice from search to approved preview and a managed transfer. Keep live networking subject to the existing grants.
+
+**Source registry**
+
+- Store source ID, operator, allowed origins, retrieval method, supported categories, terms, version, last review, freshness interval, rate limit and enabled state. Require administrative approval to add, change, enable or revoke a source. Disable revoked sources immediately, including cached links.
+- Start with [Ubuntu alternative downloads](https://ubuntu.com/download/alternative-downloads) and [Fedora torrents](https://fedoraproject.org/torrents/) as candidate publisher catalogs. Verify current endpoints and permitted retrieval methods before enabling. Add authorized dataset catalogs through the same interface. Do not invent missing statistics or imply that an approved index endorses every upload.
+- Prefer direct catalog feeds or documented APIs. If using qBittorrent search, explicitly select reviewed providers only. Inventory plugin code, version, permissions and integrity first. Never auto-install plugins or launch every installed provider. If isolation or destination restrictions cannot be enforced, keep that adapter disabled.
+- Fetch bounded data under the same destination and redirect policy as direct downloads. Render escaped text and local placeholders. Do not load third-party thumbnails, scripts or arbitrary links automatically. Treat descriptions and comments as untrusted content, never tool instructions. Keep query history private and optional. Local searches must not send terms externally. Show destinations before an approved remote search.
+
+**Browse and rank**
+
+Provide search, pagination, category filters and views for newest, most seeded, popular this week, trending today and verified publishers. Cover software, operating systems, models, datasets, games and modifications, media, books and 3D assets where authorized catalogs have entries. Include filters for size, source, license and evidence status. Show a clear empty state when no sources support a filter.
+
+Normalize title, publisher, uploader where available, source record ID, release date, selected version, size, category, distribution terms, source link, known torrent identities, observed counts and timestamps. Use stable result IDs. Deduplicate only on confirmed matching torrent identity, preserving conflicting source claims and variant details. Never sum overlapping swarm counts. Same-name releases with different identities stay separate.
+
+Define and display the ranking basis. For most seeded use the latest fresh reported count with its source. For trending use change in comparable observations from the same source over the stated day. For weekly popularity use comparable weekly download counts where provided, or label a separate weekly seed metric accurately. Hide unsupported rankings or show insufficient history. Missing counts are unknown. Provide a freshness cutoff, deterministic tie breaking and a visible explanation for each rank. Limit top results to eligible items. Keep flagged entries out of recommendations.
+
+**Inspect and approve**
+
+1. Show provenance, availability and security checks independently, as defined in the addendum. Show evidence details and timestamps. Flag publisher impersonation, mismatched versions or sizes, suspicious extensions, unexpected binaries, encrypted archives, conflicting hashes, and unsupported claims. Uploader history and community reports are advisory. Never declare content guaranteed safe.
+2. Catalog browsing uses existing listing metadata only. Do not call add-torrent, tracker scrape, DHT, peer discovery, web seeds or magnet resolution on view, search, sort or preview. If file details require network participation, present a distinct discovery approval with route and exposure details. Allow cancellation before contact.
+3. Parse available torrent files in isolation. Compare selected files against expected publisher manifests and signatures where available. Keep unavailable checks marked pending. Check for duplicate jobs and existing artifacts. Hold ambiguous or uninspectable content for review. Block known malicious identities and integrity mismatches. Never allow popularity to downgrade a warning.
+4. Bind the approved preview to source, immutable identity, metadata digest, file selection, destination and network policy. Recheck before dispatch. On changed identity or revoked source, stop and require a new eligible preview. Reuse the existing torrent path below with its upload controls, VPN checks, verification and quarantine. External reputation queries require separate consent showing what would leave the PC. Never upload files automatically.
+5. Support chat actions such as “Show the ten most seeded datasets from reviewed sources” and “Explain why this listing is blocked.” A search request alone must never enqueue a download.
+
+**Academy and acceptance**
+
+Use synthetic records with a known expected order and instrumented network and engine calls. Verify all of the following on the shared service and both clients.
+
+- An unverified listing with inflated seed counts cannot gain publisher verification or bypass a block. A fresh official listing with no counts shows unknown availability. Stale and missing observations cannot manufacture trends.
+- Duplicate identities preserve source disagreement without doubling counts. Same-name variants stay distinct. A changed selection or identity invalidates earlier approval.
+- A malicious description remains inert. Offline browsing produces zero outbound calls. Authorized remote catalog search contacts only approved catalog endpoints. Opening a magnet listing, viewing partial metadata or declining discovery produces zero peer, tracker and transfer calls.
+- Revoking a source removes it from recommendations and blocks dispatch from stale mobile state. Verify owner isolation, cancelled previews, stale caches, rate limits and offline fallback.
+- Verify signature mismatch, an unavailable scanner and synthetic malicious indicators prevent automatic release. Test an approved harmless fixture from discovery through one managed job with no duplicate transfer on reconnect.
+- Report source coverage, ranking evidence, false positives, missed unsafe fixtures and network observations. Academy may propose a versioned rule update from verified outcomes. Evaluate against held-out examples and require independent approval and rollback before activation. Never train on raw private searches or trust user ratings as ground truth.
+
 ### BitTorrent via qBittorrent
 
 - Prefer an authenticated loopback-only WebUI API. Detect API version and supported operations before choosing start/stop or legacy equivalents. Keep authentication, host validation and CSRF protections enabled. Store secrets in the local secret manager. Never expose the WebUI or its session cookie to mobile. Do not install or reconfigure a shared client without the appropriate authorization.
