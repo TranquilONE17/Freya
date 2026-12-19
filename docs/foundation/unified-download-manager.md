@@ -112,6 +112,8 @@ Adopt **Learn this tab** as an optional local knowledge source. [Implementation 
 - **WP-05/12** · Reuse the existing scoped retrieval layer. Preserve source and time ranges, corrections, conflicting claims and deletion semantics. A new mobile conversation should retrieve the same authorized evidence with a working replay link.
 - **WP-09/11** · Evaluate against known spoken and screen-only facts. A saved note is evidence for retrieval. Training, executing instructions and promoting a skill each require separate authority.
 
+Ad awareness is part of the capture contract. Distinguish platform ad breaks, embedded sponsorships and ordinary content. Surface detection state, exclude ad material from default retrieval and Academy, hold ambiguity for review and preserve original timestamps. Resume only on the same authorized item. Test missed ads and false positives separately.
+
 ## Delivery order
 
 Begin with deterministic fixtures and a single direct download. Prove restart, containment, verification and cross-client progress. Add pinned release and dataset adapters. Introduce torrent control behind an independent switch after authentication, outbound routing, stopping and seeding limits are tested. Enable each real provider only within its approved scope. Reuse the Academy regression suite for future provider upgrades.
