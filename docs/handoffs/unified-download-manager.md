@@ -6,6 +6,8 @@ Read the [Foundation 2.0 addendum](../foundation/unified-download-manager.md) fi
 
 **Media requests** · [Implement library-first movie and TV requests](#library-first-movie-and-tv-requests) alongside the Jellyfin integration. Include missing-episode selection and a verified ready-to-watch notification in the live demonstration.
 
+**Browser learning** · [Implement Learn this tab and the media knowledge library](browser-media-learning.md). Preserve ongoing media work. Test local transcription, visual evidence, timestamped answers, mobile retrieval and deletion separately from ordinary playback.
+
 ## 1. Locate the live system and protect it
 
 - Identify the active desktop and mobile launchers, imports, environment, revision, uncommitted changes, data roots, migrations, tests, services and jobs. Determine whether both clients reach the same Core. Preserve ongoing transfers, renders, pairing, microphone settings and remote access.
