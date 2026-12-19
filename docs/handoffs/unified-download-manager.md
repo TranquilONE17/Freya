@@ -10,6 +10,8 @@ Read the [Foundation 2.0 addendum](../foundation/unified-download-manager.md) fi
 
 **Ad awareness** · [Detect ad breaks and embedded sponsors](browser-media-learning.md#detect-ads-and-preserve-the-source-timeline). Test live status, exclusions, correction, false positives and post-ad timestamp alignment.
 
+**Learning expansion** · Refresh [the browser learning handoff](browser-media-learning.md) before continuing. Implement and test [automatic ad skipping](browser-media-learning.md#automatic-ad-skipping), [local speech and study modes](browser-media-learning.md#local-speech-and-study-modes), and [cross-video knowledge](browser-media-learning.md#cross-video-knowledge). Report real desktop, phone and live-player results separately from simulations. Preserve existing work.
+
 ## 1. Locate the live system and protect it
 
 - Identify the active desktop and mobile launchers, imports, environment, revision, uncommitted changes, data roots, migrations, tests, services and jobs. Determine whether both clients reach the same Core. Preserve ongoing transfers, renders, pairing, microphone settings and remote access.
