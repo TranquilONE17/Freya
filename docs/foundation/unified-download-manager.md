@@ -68,6 +68,34 @@ Show distribution and commercial-use terms separately. Do not combine these dime
 - **WP-04/06/12** · Refresh allowed catalogs through Core with explicit network budgets and scoped caches. Share normalized results and filter state across authorized clients. Revalidate the selected item when creating a job.
 - **WP-09/11** · Academy evaluates ranking and warnings against labeled fixtures. Verified outcomes can propose changes. Review, regression tests and rollback precede activation. Popularity, comments and model predictions cannot grant trust.
 
+## Jellyfin media integration
+
+**Foundation decision** · Jellyfin is the media server for Freya’s desktop and mobile clients. Support existing local collections independently of new downloads. A user can search an allowed library, start playback on the PC, resume on a phone and return to the PC with the same playback position. Keep Reliable Task Execution v1 as the first milestone.
+
+| Work package | Responsibility | Acceptance evidence |
+|---|---|---|
+| WP-02/03 | Core checks the signed-in actor, linked Jellyfin user, permitted operation and library. | A restricted user cannot discover or play another user’s private items. |
+| WP-04/06 | Track import attempts and storage reservations. Coordinate transcoding with foreground work. | Recovery creates one library copy, preserves the source and respects resource limits. |
+| WP-07/10 | Validate media in staging. Use a version-compatible Jellyfin adapter for browsing, playback and indexing. | Unverified bytes never enter a watched root. Library playback works with downloads disabled. |
+| WP-12 | Add Media to desktop and Freya Mobile, with search, Continue Watching, recent items, favorites and playback. | Physical phone and desktop share progress through the same Jellyfin account. |
+| WP-09/11 | Keep synthetic regression tests for user isolation, import recovery and playback continuity. | Review failures without retaining private titles, viewing history or media in Academy data. |
+
+### Ownership and permissions
+
+Jellyfin owns catalog identities, library access, streams, user playback progress and watched state. Core owns Freya identity, permission checks, download evidence, import policy, attempts and notifications. Clients render the authorized view. Never infer account links from matching names. Separate browse, play, remote control, import and administration grants. Neither downloading media nor linking an account authorizes file deletion.
+
+### Contract between Downloads and Media
+
+A committed, scan-cleared media artifact can become an import candidate. Carry an opaque artifact ID, owner, approved target library, content digest, selection and evidence revision. The importing service resolves trusted local paths. Never send raw paths to mobile. Require explicit import approval or an existing scoped rule. Check who can see the destination before committing. Keep personal recordings private by default.
+
+Track transfer completion, import and playback independently. Import states include awaiting review, staging, published, indexing, available, blocked and retryable failure. Use an idempotency key scoped to server, library and artifact version, with a per-file manifest. Confirm the item is visible to the intended user and has a playable media source before offering Play. Index failures must not trigger another download. Removing a download must leave the library copy intact.
+
+### Availability
+
+The Media view remains independent of torrent support. A disconnected server yields an explicit unavailable state while chat and downloads continue. Keep existing private access and require a separate verified media route for remote playback. Third-party metadata queries, remote playback control and new household account links require their own permissions.
+
 ## Delivery order
 
 Begin with deterministic fixtures and a single direct download. Prove restart, containment, verification and cross-client progress. Add pinned release and dataset adapters. Introduce torrent control behind an independent switch after authentication, outbound routing, stopping and seeding limits are tested. Enable each real provider only within its approved scope. Reuse the Academy regression suite for future provider upgrades.
+
+Bring up Jellyfin first against an isolated test library, then approved existing folders, then the verified download import path. Validate physical-device playback before declaring remote streaming operational.
