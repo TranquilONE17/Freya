@@ -52,6 +52,22 @@ Keep a stable job ID, owner, project, source kind, pinned identity, safe display
 - A user pause survives idle scheduling, network restoration and restart. A change in source, file selection, destination, network scope or approved ceiling requires revalidation before continuation.
 - Keep optional adapters independently disableable. Core chat, ordinary local tasks and unrelated downloads remain usable during a provider outage.
 
+## Torrent discovery and safety assessment
+
+Discovery is a permanent part of the unified download manager. Keep it independently switchable and usable with a local catalog while the transfer engine is offline. Desktop, mobile and chat use the same scoped results. Browsing a listing never grants permission to download, announce to trackers, contact peers or upload data.
+
+| Question | Evidence to display | What remains uncertain |
+|---|---|---|
+| Who published this? | Catalog origin, publisher identity, release reference and independently verified signature when available | An uploader name or source approval alone cannot authenticate the payload |
+| Is it available? | Source-reported seeds, leechers, observation time and trend window | Counts can be stale, duplicated or manipulated |
+| What has actually been checked? | Separate metadata findings, digest comparison, signature result, scanner outcome and timestamps | Unchecked content stays unknown. A clean scan is limited to the checks performed |
+
+Show distribution and commercial-use terms separately. Do not combine these dimensions into a single safety score. A popular listing with conflicting evidence stays blocked. An official release with no availability data can still appear with availability marked unknown.
+
+- **WP-03/10** · Register reviewed sources and enforce separate grants for catalog queries, source administration, peer metadata discovery, transfer and external reputation lookups.
+- **WP-04/06/12** · Refresh allowed catalogs through Core with explicit network budgets and scoped caches. Share normalized results and filter state across authorized clients. Revalidate the selected item when creating a job.
+- **WP-09/11** · Academy evaluates ranking and warnings against labeled fixtures. Verified outcomes can propose changes. Review, regression tests and rollback precede activation. Popularity, comments and model predictions cannot grant trust.
+
 ## Delivery order
 
 Begin with deterministic fixtures and a single direct download. Prove restart, containment, verification and cross-client progress. Add pinned release and dataset adapters. Introduce torrent control behind an independent switch after authentication, outbound routing, stopping and seeding limits are tested. Enable each real provider only within its approved scope. Reuse the Academy regression suite for future provider upgrades.
