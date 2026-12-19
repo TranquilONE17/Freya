@@ -103,6 +103,15 @@ The Media view remains independent of torrent support. A disconnected server yie
 - **WP-06/12** · Expose shared request progress and cancellation across desktop, mobile and chat. Reuse existing scan, import, storage, seeding and notification controls. A transfer finishing is an intermediate event. Never mark a partial season complete.
 - **WP-09/11** · Verify library hits cause zero external searches. Test ambiguous matches, duplicate requests, incomplete seasons, delivery retries and permissions using synthetic media. Keep viewing interests out of training and public logs.
 
+## Browser media learning and the knowledge library
+
+Adopt **Learn this tab** as an optional local knowledge source. [Implementation and acceptance handoff](../handoffs/browser-media-learning.md). One selected browser item, supplied transcript or authorized Jellyfin item yields project-scoped notes with timestamped evidence. Search the saved notes from desktop and mobile. Playback alone never grants permission to ingest media.
+
+- **WP-02/03/07** · Bind each capture to the user, item, project, modalities, time limit and retention choice. Treat external media as untrusted evidence. Stop on source change. Keep microphone access separate.
+- **WP-04/06/10** · Use Core jobs for local transcription, optional OCR and visual interpretation. Bound resource use and record coverage gaps. Keep temporary media on the configured media volume, outside watched roots. Do not persist original footage by default.
+- **WP-05/12** · Reuse the existing scoped retrieval layer. Preserve source and time ranges, corrections, conflicting claims and deletion semantics. A new mobile conversation should retrieve the same authorized evidence with a working replay link.
+- **WP-09/11** · Evaluate against known spoken and screen-only facts. A saved note is evidence for retrieval. Training, executing instructions and promoting a skill each require separate authority.
+
 ## Delivery order
 
 Begin with deterministic fixtures and a single direct download. Prove restart, containment, verification and cross-client progress. Add pinned release and dataset adapters. Introduce torrent control behind an independent switch after authentication, outbound routing, stopping and seeding limits are tested. Enable each real provider only within its approved scope. Reuse the Academy regression suite for future provider upgrades.
