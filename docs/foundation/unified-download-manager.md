@@ -94,6 +94,15 @@ Track transfer completion, import and playback independently. Import states incl
 
 The Media view remains independent of torrent support. A disconnected server yields an explicit unavailable state while chat and downloads continue. Keep existing private access and require a separate verified media route for remote playback. Third-party metadata queries, remote playback control and new household account links require their own permissions.
 
+### Library-first movie and television requests
+
+**User outcome** · One natural-language request starts on desktop or Freya Mobile. Check the requesting user’s Jellyfin library first. If the requested content is playable, offer Play or Resume immediately. Otherwise, search permitted sources for only the missing items, acquire an eligible match under the applicable authorization, import it and send a single actionable notification when the requested scope is playable.
+
+- **WP-02/03** · Bind title, release year or stable provider ID, edition, season and episode scope to the authenticated user. Enforce household restrictions, acquisition rights, approved sources, storage, quality, language, upload and spending limits. Resolve material ambiguities before dispatch.
+- **WP-04/10** · Core owns the request and all child transfer references. Jellyfin is authoritative for user-visible availability. An optional catalog or request service can enrich matching. Avoid a second independent acquisition queue. Distinguish missing, inaccessible, unresolved and temporarily offline.
+- **WP-06/12** · Expose shared request progress and cancellation across desktop, mobile and chat. Reuse existing scan, import, storage, seeding and notification controls. A transfer finishing is an intermediate event. Never mark a partial season complete.
+- **WP-09/11** · Verify library hits cause zero external searches. Test ambiguous matches, duplicate requests, incomplete seasons, delivery retries and permissions using synthetic media. Keep viewing interests out of training and public logs.
+
 ## Delivery order
 
 Begin with deterministic fixtures and a single direct download. Prove restart, containment, verification and cross-client progress. Add pinned release and dataset adapters. Introduce torrent control behind an independent switch after authentication, outbound routing, stopping and seeding limits are tested. Enable each real provider only within its approved scope. Reuse the Academy regression suite for future provider upgrades.
