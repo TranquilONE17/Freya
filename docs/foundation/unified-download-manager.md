@@ -114,6 +114,15 @@ Adopt **Learn this tab** as an optional local knowledge source. [Implementation 
 
 Ad awareness is part of the capture contract. Distinguish platform ad breaks, embedded sponsorships and ordinary content. Surface detection state, exclude ad material from default retrieval and Academy, hold ambiguity for review and preserve original timestamps. Resume only on the same authorized item. Test missed ads and false positives separately.
 
+### Local speech, automatic ad skipping and cross-video knowledge
+
+**Adopted scope** · [Implementation and evaluation](../handoffs/browser-media-learning.md#cross-video-knowledge). The knowledge library retrieves evidence across authorized sources and proposes project workflows. No model training is implied.
+
+- **WP-02/03** · Separate capture, local analysis, knowledge retention, library synthesis and player control. Enable automatic skipping as an explicit preference for supported players during a selected learning session. When enabled, activate the player's own eligible Skip Ad control without asking again for each ad. Otherwise wait. Keep filtering independent of skipping.
+- **WP-04/06/10** · One bounded local pipeline supports Watch with me, Study, Background, Audio only and Overnight. Reuse speech inference without opening the microphone. Compare available captions, independent speech recognition, acoustic events, OCR and visual demonstrations on the source timeline. Benchmark candidates on the actual hardware before selecting defaults.
+- **WP-05/12** · Add project-scoped collections, search, compare and synthesis on desktop and mobile. Preserve evidence spans and dependency links back to source revisions. Report disagreements and gaps. Deduplicate derivative uploads before counting support. Recompute or withhold derived results after deletion, reclassification or permission changes.
+- **WP-09/11** · Independently test numerical accuracy, temporal alignment, speaker separation, unsupported claims and ad control decisions. Require a reversible experiment and review before a proposed technique becomes an active skill. Record comparative results without exporting private media.
+
 ## Delivery order
 
 Begin with deterministic fixtures and a single direct download. Prove restart, containment, verification and cross-client progress. Add pinned release and dataset adapters. Introduce torrent control behind an independent switch after authentication, outbound routing, stopping and seeding limits are tested. Enable each real provider only within its approved scope. Reuse the Academy regression suite for future provider upgrades.
