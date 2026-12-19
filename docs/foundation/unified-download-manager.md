@@ -1,0 +1,57 @@
+# Freya Foundation 2.0 — Unified download manager
+
+**Status** · Adopted scope for planning. Implementation and deployment require local verification. This addendum leaves Reliable Task Execution v1 as the first release milestone.
+
+[PC implementation and acceptance handoff](../handoffs/unified-download-manager.md)
+
+## User outcome
+
+Start a download from an authorized source on desktop or mobile, inspect its size and destination, approve the transfer, then monitor or pause it from either device. A phone disconnect leaves the PC in charge. A completed transfer becomes available for use only after verification and scanning. Downloading a model grants no permission to load it.
+
+## Where it fits
+
+| Existing work | Download responsibility | Evidence to proceed |
+|---|---|---|
+| WP-00/01 · Inventory and governance | Identify existing downloaders, roots, provider terms, secret storage and local changes. Document reuse decisions. | Reversible integration plan and baseline |
+| WP-02/03 · Contracts and policy | Add typed capabilities to the existing broker. Scope operations by owner, project, source, destination, byte allowance and expiry. | Denial, isolation, revocation and audit tests |
+| WP-04 · Persistent kernel | One Core task per transfer, with attempts, cancellation, checkpoints and reconciliation. | Restart and duplicate-delivery tests |
+| WP-06/07 · Resources and isolation | Reserve storage, enforce bandwidth and foreground priority, isolate staging and scan files. | Disk pressure, path containment and quarantine tests |
+| WP-08/09 · Reliability and evaluation | Keep transfer fixtures offline until the local reliability gate passes. | Fault suite and existing regression checks |
+| WP-10 · Integrations | HTTP(S), GitHub Releases, Hugging Face models and datasets, and optional qBittorrent. | Provider-specific acceptance and permission review |
+| WP-12 · Clients | Desktop, mobile and chat share queue, history, events, notifications and controls. | Cross-device tests, including physical-device status |
+| WP-13/17 · Consumers | Supply verified artifacts to asset, model and update workflows. | Separate approval before import, execution, installation or activation |
+
+## Authority and data flow
+
+1. The authenticated client submits a typed intent. Core assigns identity and resolves a configured destination alias. Treat pasted links, file names, torrent metadata and remote descriptions as untrusted data.
+2. The broker checks permission to inspect the source before network access. For a magnet, obtaining metadata can participate in a swarm. Explain that separately before discovery.
+3. Show a preview with source, version, selected files, known size or hard ceiling, free space after reservation, destination, availability of integrity evidence, license status and any upload exposure. Record the approved scope. Default to no external traffic until permitted.
+4. The existing scheduler reserves capacity and dispatches the provider. Keep the sole writable task ledger on Core. Providers report observations and maintain their own protocol state. A client may disconnect without cancelling a transfer.
+5. Verify bytes against available evidence, scan in isolated staging, then publish a validated artifact to an approved local destination. Return the artifact ID and a private completion event. Record retention and cleanup separately.
+
+## Proposed contracts
+
+Adapt names to the live registry. Keep policy outside the language model.
+
+| Capability | Scope |
+|---|---|
+| downloads.preview | Parse an intent locally. Resolve remote metadata only with an authorized route. |
+| downloads.submit | Bind a preview, immutable selection, scope, budget and idempotency key to one logical job. |
+| downloads.list / inspect / history | Return only the principal’s permitted records, including evidence and last-contact time. |
+| downloads.pause / resume / cancel | Validate job revision and grant. Cancel stops activity and retains bytes pending a cleanup decision. |
+| downloads.configure | Update limits, schedules, route requirements or seeding policy within an authorized scope. |
+| downloads.remove / purge | Removing history and deleting bytes are separate actions. Require explicit confirmation of exact deletion targets. |
+
+Keep a stable job ID, owner, project, source kind, pinned identity, safe display name, selection digest, destination alias, byte reservation, policy revision, timestamps, attempt generation, provider reference, checkpoint, last event sequence, scan and verification evidence. Store sensitive source material only in protected local storage. Keep durable events free of credentials, signed URLs, magnet strings, tracker passkeys and raw peer lists.
+
+## State and recovery
+
+- Primary path runs from preview through approval, queue, transfer, verification, scan and ready. Block, pause, interrupt, fail, cancel or quarantine explicitly. Distinguish lack of evidence from a successful check.
+- Track torrent sharing separately as disabled, waiting, sharing or stopped. A ready artifact is compatible with a stopped sharing session. Never infer that a closed client stopped an external engine.
+- Persist changes and their event together. After an uncertain submit, reconcile the provider using stable identity before retrying. Reject late results from obsolete attempts. Recover at the last trustworthy boundary.
+- A user pause survives idle scheduling, network restoration and restart. A change in source, file selection, destination, network scope or approved ceiling requires revalidation before continuation.
+- Keep optional adapters independently disableable. Core chat, ordinary local tasks and unrelated downloads remain usable during a provider outage.
+
+## Delivery order
+
+Begin with deterministic fixtures and a single direct download. Prove restart, containment, verification and cross-client progress. Add pinned release and dataset adapters. Introduce torrent control behind an independent switch after authentication, outbound routing, stopping and seeding limits are tested. Enable each real provider only within its approved scope. Reuse the Academy regression suite for future provider upgrades.
