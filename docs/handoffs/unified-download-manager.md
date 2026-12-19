@@ -8,6 +8,8 @@ Read the [Foundation 2.0 addendum](../foundation/unified-download-manager.md) fi
 
 **Browser learning** · [Implement Learn this tab and the media knowledge library](browser-media-learning.md). Preserve ongoing media work. Test local transcription, visual evidence, timestamped answers, mobile retrieval and deletion separately from ordinary playback.
 
+**Ad awareness** · [Detect ad breaks and embedded sponsors](browser-media-learning.md#detect-ads-and-preserve-the-source-timeline). Test live status, exclusions, correction, false positives and post-ad timestamp alignment.
+
 ## 1. Locate the live system and protect it
 
 - Identify the active desktop and mobile launchers, imports, environment, revision, uncommitted changes, data roots, migrations, tests, services and jobs. Determine whether both clients reach the same Core. Preserve ongoing transfers, renders, pairing, microphone settings and remote access.
