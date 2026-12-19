@@ -2,6 +2,8 @@
 
 Read the [Foundation 2.0 addendum](../foundation/unified-download-manager.md) first. This handoff is for the engineering session with access to the Windows installation. Implement the working feature, test it, and report actual results. The branch contains documentation only. Read it without switching the active checkout.
 
+**Scope update** · [Implement Jellyfin and verify playback](#jellyfin-implementation-and-live-acceptance) alongside Downloads. Existing media playback can proceed before any torrent adapter is enabled.
+
 ## 1. Locate the live system and protect it
 
 - Identify the active desktop and mobile launchers, imports, environment, revision, uncommitted changes, data roots, migrations, tests, services and jobs. Determine whether both clients reach the same Core. Preserve ongoing transfers, renders, pairing, microphone settings and remote access.
@@ -122,6 +124,59 @@ Before rollback stop and verify managed engine activity, revoke dispatch, reconc
 
 Return a private report with changed files, versions, commands and test counts, effective storage policy, how to reach Downloads from both clients, actual provider readiness and rollback steps. Mark each adapter, verification, VPN and physical-device check passed, failed, blocked or pending. State any required local sign-in or permission separately. Do not push code or private evidence without explicit authorization.
 
+## Jellyfin implementation and live acceptance
+
+**For a PC session already implementing Downloads** — continue from the live state. Reuse completed work and run its regression suite. Implement this section on the actual PC, including the Media tab, import worker and playback tests. A shortcut alone is insufficient. Leave unrelated tasks, settings, pairing and working network routes intact. Keep the handoff, implementation and verification status distinct.
+
+### A. Inventory and establish private playback
+
+1. Detect the active desktop and mobile builds, current download lifecycle, Jellyfin installation, server version, service identity, media roots, existing users, network bindings and free space. Inspect approved media folders read-only. Keep inventories and titles local. Exclude system folders, private user data outside the approved scope, staging, quarantine, incomplete downloads and torrent working directories. Avoid a full disk crawl. Record baseline playback, chat, mobile connectivity and active jobs.
+2. Preserve working installations. Back up affected server settings and databases consistently before changes. If absent, install the official stable Windows server using the supported installer and verify its origin. Avoid an unrelated upgrade or a duplicate instance. Verify startup behavior under the intended account after a safe restart. Keep setup private from the first launch. The owner enters any required credentials directly. Continue fixture work if a sign-in is pending.
+3. Start with a dedicated test library and a generated harmless video with a visible time counter. Use a duration and playback point inside the server’s actual resume thresholds. Add approved existing folders in place with read-only media access where practical. Give the import worker write access only to separate managed destinations. Discover the high-capacity volume and confirm its identity. Do not assume a drive letter. Keep server data, metadata and a quota-limited transcode cache outside source folders.
+4. Configure appropriate libraries for movies, series, music, audiobooks, home videos and recordings as available. Do not create empty categories unnecessarily. Keep personal recordings out of shared views. Disable external metadata lookups for private libraries. Use local metadata first and request permission before sending titles to external services. Never bulk rename, move, delete, write sidecars into existing folders or reset watch history.
+5. Preserve the existing private Freya connection. Inspect the active Tailscale Serve or equivalent private proxy configuration first. Use a dedicated private HTTPS origin or a supported existing route with no path collisions. Keep the server listener restricted to intended interfaces. No public exposure, router port forwarding, Funnel or public discovery. Verify direct LAN access is limited to the intended policy. Trust only the actual proxy for forwarded headers. Test WebSockets, byte-range requests, seeking, stream segments and TLS from the phone-facing route. Redact query strings and authentication headers from logs. A reachable Freya page does not prove that media playback works.
+
+### B. Connect Freya Mobile, desktop and chat
+
+- Inspect the installed server’s API schema or compatible SDK. Use supported APIs instead of reading or editing Jellyfin’s database. Configure a fixed approved server origin. Link the authenticated Freya user explicitly to their own non-admin Jellyfin account. Prefer supported interactive sign-in or Quick Connect where available. Store credentials in protected local storage. Never embed a shared admin key in a client, URL, prompt, screenshot or repository. Keep privileged library refresh separate from user browsing.
+- Add **Media** alongside **Downloads** on mobile and desktop. Show Continue Watching, recently added, favorites, library filters, paginated search, poster or local fallback, title details, seasons and episodes, duration, quality, audio and subtitle options. Provide Play, Resume and Start over. Keep private thumbnails and playback data out of shared caches. Handle expired sessions, offline PC, unavailable server and revoked access clearly. Check the installed home-screen app receives the new build.
+- Use Jellyfin’s supported player or client for playback where practical. Launch the selected item for the linked user, with a tested mobile browser fallback if native handoff is unavailable. Never pass long-lived credentials in launch links. If implementing a custom player, use supported playback negotiation and start, progress and stop reporting. Avoid competing progress writers. Refresh Continue Watching from Jellyfin when returning to Freya. A stale client must not overwrite newer progress just because it reconnected.
+- Offer chat actions for library search, recent additions, resuming a selected item, available quality and duplicate reports. Resolve ambiguous matches before playback. Require an authorized target session for other-device control. Keep recommendations scoped to the current user’s permitted library and opt-in history. Do not expose titles or listening history in general logs or lock-screen alerts.
+- Prefer Direct Play for compatible media. Test a remux or transcode when required by the client, subtitles or bandwidth. Provide a configurable remote bitrate ceiling and lower quality option. Check home upload capacity and actual playback stalls. Probe NVIDIA acceleration only where supported. Verify the active encoder from a real session and resource telemetry. Record direct play, software conversion and hardware conversion separately. Respect gaming, local inference and rendering priority. Bound concurrent conversions and temporary storage. Offer a lower bitrate or a clear busy message instead of evicting unrelated workloads.
+
+### C. Import verified downloads exactly once per approved target
+
+1. Consume committed ready events from the shared download service. Recheck ownership, destination audience, policy, quota, verification and scan evidence against the selected bytes. Accept only supported media and approved companion files. Reject path escapes, untrusted links, executables, archives, incomplete sets, scan errors and mismatched evidence. Never let a watched directory include raw downloads. Use bounded local probing and no arbitrary commands from metadata.
+2. Preview title, year, series and episode match, selected files, subtitles, destination, audience, size and duplicate warnings. Support approved automatic rules by source, category, destination and owner. Send uncertain matches and possible quality variants for review. Exact duplicates may reuse an already authorized item after verification. Never silently replace a higher-quality copy or reveal a private duplicate to a different user.
+3. Reserve space including any extra copy for seeding. Copy into private staging outside the watched root on the destination volume, verify the final digest and publish atomically without overwriting. For groups, stage an entire new directory when possible. Otherwise journal each file, deliver companion files before the playable file and reconcile partial publication. Preserve torrent source paths and bytes. Never rename, move, hard-link or modify actively seeded files. Cancelling or removing a transfer must not delete the library item.
+4. Persist intent before publication. Reconcile by job identity, destination manifest and digest after any crash. Trigger the narrowest supported refresh or use monitored folder detection. Coalesce requests and avoid uncontrolled full-library scans. Poll with bounded backoff. Verify the correct server, library, matching file and user-visible item, not just a matching title. Retry indexing separately if Jellyfin is down.
+5. Show Downloaded, Awaiting approval, Importing, Indexing, Available or a specific failure on both devices. Notify the authorized owner once after confirmed availability, with a Play action. Keep a manual retry and a private diagnostic trail. Do not claim playback was tested merely because the item appears.
+
+### D. Required acceptance tests
+
+Use synthetic media and disposable profiles first. Then verify an existing authorized item without publishing its title. Keep the real PC, browser simulation and physical phone results separate.
+
+| Test | Pass condition |
+|---|---|
+| Existing media | Index a permitted file in place, play and seek. Original bytes, path and existing user history remain intact. |
+| Desktop to Android and back | Play the time-coded fixture on PC, stop inside the resume window, open Freya Mobile and resume within 10 seconds of the recorded point. Advance and stop on the phone. Confirm the PC resumes from the newer position within the same tolerance. Record observed offsets. |
+| Wi-Fi and cellular | Test actual playback and seeking on both networks using private access. Switch networks mid-playback. Confirm recovery or an explicit reconnect from the last reported position. Confirm the private route is denied without authorization. |
+| Download to Play | Transfer a generated fixture through the real manager, verify, scan, approve, import, refresh and play from Media. Confirm one library copy, one item and one availability notification. Repeat with the managed torrent fixture when available. |
+| Fault recovery | Replay a ready event, stop after publication before acknowledgement, and take Jellyfin offline during indexing. Recover without extra copies, duplicate notices or another transfer. |
+| Unsafe or incomplete files | Failed scan, mismatched digest, changed bytes, missing disk, exhausted quota, ambiguous episode and wrong library audience never become automatically playable. |
+| Seeding and duplicates | Confirm seeding continues from unchanged source bytes. Removing a managed download leaves playback intact. Alternate editions require review. |
+| Account isolation | Verify denied search, artwork, direct item access, playback and remote controls for a restricted user. Test logout and revocation with an open session. |
+| Resource contention | Verify direct playback and one forced conversion on a disposable clip. Measure startup, buffering, encoder, GPU use and cache cleanup. Confirm unrelated work continues. |
+| Regressions | Retest chat continuity, Downloads, cancellation, phone pairing and existing private access with Jellyfin both enabled and disabled. |
+
+If physical access is unavailable, run every other check and give the owner one short phone test. Include how to find the fixture, the expected time marker, how to repeat over cellular and how to verify the new marker back on desktop. Label physical checks pending until observed.
+
+### E. Rollback and report
+
+Disable new import dispatch, reconcile pending copies, stop only test playback, remove only confirmed test fixtures and restore affected settings selectively. Preserve original media, seeding data, user history and unrelated routes. Never automatically uninstall a pre-existing server. Provide rollback steps for a new installation and any private proxy changes.
+
+Return the installed version and startup mode, anonymized library counts, effective permissions, private connection method, Media navigation, actual playback modes, resume offsets, import outcomes and a pass/fail/pending table. Identify any sign-in, consent or physical test still needed. Keep the report private.
+
 ## Implementation references
 
 Verify behavior against the installed versions.
@@ -131,3 +186,7 @@ Verify behavior against the installed versions.
 - [Hugging Face Hub downloads](https://huggingface.co/docs/huggingface_hub/guides/download)
 - [qBittorrent WebUI API](https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-%28qBittorrent-5.0%29)
 - [Microsoft Defender command-line reference](https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus)
+- [Jellyfin Windows installation](https://jellyfin.org/docs/general/installation/windows/)
+- [Library configuration](https://jellyfin.org/docs/general/server/libraries/) and [user permissions](https://jellyfin.org/docs/general/server/users/adding-managing-users/)
+- [Private networking](https://jellyfin.org/docs/general/post-install/networking/) and [reverse proxy guidance](https://jellyfin.org/docs/general/post-install/networking/reverse-proxy/)
+- [Jellyfin clients](https://jellyfin.org/downloads/clients/), [playback modes](https://jellyfin.org/docs/general/post-install/transcoding/) and [NVIDIA acceleration](https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/nvidia/)
