@@ -8,6 +8,8 @@ This document is an execution brief. Use the owner's current instructions and ac
 
 **Academy amendment — 20 December 2026:** [Unsloth local training integration and acceptance gates](academy-unsloth.md). The owner approved Unsloth as the initial optional Academy trainer; reconcile existing F-12/F2-A-L01 and WP-09/11/17, preserve approval/data governance and independent holdout tests, implement/test against the current verified checkpoint, and keep base weights and production model routes intact. Do not enable new installs or training data sharing merely because the handoff exists.
 
+**Browser amendment — 20 December 2026:** [Cyclade local browser perception provider and acceptance gates](browser-cyclade.md). The owner approved an optional, CPU-local Cyclade adapter behind Freya's existing browser controller and broker. Reconcile browser/evidence/skill requirements, implement and test in the current verified build; preserve existing selected-tab, media, privacy and fallback paths. No unfiltered MCP tools, new installs, public services or unauthorized actions.
+
 ## 1. Find the running system before editing
 
 1. Read applicable repository instructions. Locate the active desktop launcher, CLI, mobile host, background workers, installed packages, interpreter, loaded module paths, services, configuration precedence, databases, model runtimes, media roots, scheduled jobs and running tests. Trace a harmless request from each client through authentication, context, policy, provider, persistence and response. Record differences between loaded code and Git checkouts. Identify multiple running copies before touching any.
