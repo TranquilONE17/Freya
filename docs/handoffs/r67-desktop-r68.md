@@ -8,6 +8,8 @@ This is a public snapshot. It contains instructions only. The application under 
 
 **20 December 2026 — architecture update:** Read the [reciprocal compute mesh implementation handoff](https://github.com/TranquilONE17/Freya/blob/handoff/foundation-build/docs/handoffs/peer-compute-mesh.md) and [current master handoff](https://github.com/TranquilONE17/Freya/blob/handoff/foundation-build/docs/handoffs/freya-master-build.md). The owner approved reciprocal compute requests and authorized per-task coordination on any eligible enrolled node; preserve Core authority and implement/test the amendment in existing WP-14–16 after reconciling the newest verified local checkpoint. This pointer does not authorize a restart, duplicate writer, production deployment or public sharing.
 
+**20 December 2026 — Academy update:** Read the [Unsloth local training handoff](https://github.com/TranquilONE17/Freya/blob/handoff/foundation-build/docs/handoffs/academy-unsloth.md), incorporate TRAIN-01 through TRAIN-10 into current WP-09/11/17 acceptance, and use the latest verified checkpoint. Keep the existing mesh amendment and full roadmap; isolated local training and explicit promotion only. No duplicate writer or production changes.
+
 ## Start here
 
 1. In the original development workspace, find `work/STATUS.md` beside `work/sequence/`. Read the latest status entries, the newest matching `R<N>.verified.json`, and the corresponding build notes. At this snapshot the relevant files are `work/r67-build/NEXT.md`, `work/r67-build/README.md`, `work/r67-build/accept.py` and `work/r68-build/previous/`. Read the applicable project guides before editing. The Git default branch alone does not reproduce this build.
