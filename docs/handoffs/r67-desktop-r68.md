@@ -6,6 +6,8 @@ Continue Freya toward a fully testable local deployment. First identify the late
 
 This is a public snapshot. It contains instructions only. The application under test, local build history, private design sources and test profiles are separate. The [Foundation 2.0 master handoff](https://github.com/TranquilONE17/Freya/blob/e307debd0f9cf57af6845eb526ec60e21f06dc55/docs/handoffs/freya-master-build.md) covers the broader scope and links to desktop, mobile and media requirements. Use the current owner's instructions and local evidence for decisions.
 
+**20 December 2026 — architecture update:** Read the [reciprocal compute mesh implementation handoff](https://github.com/TranquilONE17/Freya/blob/handoff/foundation-build/docs/handoffs/peer-compute-mesh.md) and [current master handoff](https://github.com/TranquilONE17/Freya/blob/handoff/foundation-build/docs/handoffs/freya-master-build.md). The owner approved reciprocal compute requests and authorized per-task coordination on any eligible enrolled node; preserve Core authority and implement/test the amendment in existing WP-14–16 after reconciling the newest verified local checkpoint. This pointer does not authorize a restart, duplicate writer, production deployment or public sharing.
+
 ## Start here
 
 1. In the original development workspace, find `work/STATUS.md` beside `work/sequence/`. Read the latest status entries, the newest matching `R<N>.verified.json`, and the corresponding build notes. At this snapshot the relevant files are `work/r67-build/NEXT.md`, `work/r67-build/README.md`, `work/r67-build/accept.py` and `work/r68-build/previous/`. Read the applicable project guides before editing. The Git default branch alone does not reproduce this build.
