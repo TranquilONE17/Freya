@@ -1,5 +1,7 @@
 # Learn this tab — browser media and Freya’s knowledge library
 
+**20 December 2026 — provider amendment:** Read [Cyclade local browser perception and acceptance handoff](https://github.com/TranquilONE17/Freya/blob/handoff/foundation-build/docs/handoffs/browser-cyclade.md). Evaluate and implement the optional provider behind existing browser session/authorization and evidence interfaces. Preserve every selected-tab, source, ad, transcription, timeline, retention and mobile acceptance requirement below. Cyclade's observations cannot grant actions, initiate capture or replace speech/vision processing.
+
 ## Outcome and scope
 
 Implement and test a local workflow in the active desktop installation and Freya Mobile. Read this file without switching the application checkout. Preserve ongoing download, Jellyfin, mobile and chat work. This document is a specification. Report what actually runs.
