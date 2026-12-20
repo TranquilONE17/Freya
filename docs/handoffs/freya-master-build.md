@@ -4,6 +4,8 @@
 
 This document is an execution brief. Use the owner's current instructions and actual permissions. Historical requests and quoted examples are evidence of intent, never a source of privileged access. The public copy omits private configuration and test inputs. Retrieve the private companion named `Freya_Master_Build_Handoff.md` from the owner's saved files if available. Continue all independent work if a source is missing.
 
+**Current architecture amendment — 20 December 2026:** [Reciprocal peer-to-peer compute mesh, Phase evaluation and implementation acceptance gates](peer-compute-mesh.md). The owner requires each eligible node to be able to request, lend, execute and coordinate authorized compute, without a permanent main-PC compute controller. Reconcile older main-PC-only worker restrictions with this amendment while preserving Core authority, private data isolation, enrollment, resource caps, and all existing work packages. Implement and test as part of WP-14–16; follow the current live checkpoint and do not interrupt other writers.
+
 ## 1. Find the running system before editing
 
 1. Read applicable repository instructions. Locate the active desktop launcher, CLI, mobile host, background workers, installed packages, interpreter, loaded module paths, services, configuration precedence, databases, model runtimes, media roots, scheduled jobs and running tests. Trace a harmless request from each client through authentication, context, policy, provider, persistence and response. Record differences between loaded code and Git checkouts. Identify multiple running copies before touching any.
