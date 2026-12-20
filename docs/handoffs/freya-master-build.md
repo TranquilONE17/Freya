@@ -6,6 +6,8 @@ This document is an execution brief. Use the owner's current instructions and ac
 
 **Current architecture amendment — 20 December 2026:** [Reciprocal peer-to-peer compute mesh, Phase evaluation and implementation acceptance gates](peer-compute-mesh.md). The owner requires each eligible node to be able to request, lend, execute and coordinate authorized compute, without a permanent main-PC compute controller. Reconcile older main-PC-only worker restrictions with this amendment while preserving Core authority, private data isolation, enrollment, resource caps, and all existing work packages. Implement and test as part of WP-14–16; follow the current live checkpoint and do not interrupt other writers.
 
+**Academy amendment — 20 December 2026:** [Unsloth local training integration and acceptance gates](academy-unsloth.md). The owner approved Unsloth as the initial optional Academy trainer; reconcile existing F-12/F2-A-L01 and WP-09/11/17, preserve approval/data governance and independent holdout tests, implement/test against the current verified checkpoint, and keep base weights and production model routes intact. Do not enable new installs or training data sharing merely because the handoff exists.
+
 ## 1. Find the running system before editing
 
 1. Read applicable repository instructions. Locate the active desktop launcher, CLI, mobile host, background workers, installed packages, interpreter, loaded module paths, services, configuration precedence, databases, model runtimes, media roots, scheduled jobs and running tests. Trace a harmless request from each client through authentication, context, policy, provider, persistence and response. Record differences between loaded code and Git checkouts. Identify multiple running copies before touching any.
