@@ -108,16 +108,30 @@ class Turn:
 class ReplySession:
     """Run UI operations on the consumer thread. Stop and commit share the turn lock."""
 
-    def __init__(self, protection, clear_views, clear_excerpt):
+    def __init__(self, protection, clear_views, clear_excerpt, *, initial_revision=None):
         self.protection = protection
+        self.idle_revision = initial_revision
         self.profile = protection.profile
         self.clear_views = clear_views
         self.clear_excerpt = clear_excerpt
         self.turn = None
         self.closing = self.protection_lost = False
 
-    def begin(self):
+    def check_idle(self):
+        """Poll from the UI timer and recheck before consuming a draft."""
         if self.closing or self.protection_lost or self.turn is not None:
+            return False
+        if self.idle_revision is not None:
+            try:
+                self.protection.verify_delivery(self.profile, self.idle_revision)
+            except ProtectionLost:
+                self.protection_lost = True
+                self._invalidate()
+                return False
+        return True
+
+    def begin(self):
+        if not self.check_idle():
             raise Unavailable("Reopen a closed session or wait for the current reply.")
         self.turn = Turn()
         return self.turn
@@ -159,5 +173,6 @@ class ReplySession:
             return False
         if turn.cancelled:
             self.clear_excerpt(turn)
+        self.idle_revision = turn.revision
         self.turn = None
         return True

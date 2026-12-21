@@ -133,3 +133,43 @@ class ReplySessionTests(unittest.TestCase):
         self.assertFalse(self.session.finish(turn))
         self.assertTrue(self.session.protection_lost)
         self.assertFalse(self.desktop)
+
+    def test_idle_poll_discards_previous_views_after_deletion(self):
+        for article in (True, False):
+            turn = self.start(article)
+            self.assertTrue(self.display(turn))
+            self.assertTrue(self.session.finish(turn))
+        self.assertTrue(self.session.check_idle())
+        self.delete()
+        self.assertFalse(self.session.check_idle())
+        self.assertFalse(self.desktop or self.excerpt)
+        self.assertTrue(self.session.protection_lost)
+
+    def test_next_request_cannot_overtake_deletion(self):
+        turn = self.start(article=True)
+        self.assertTrue(self.display(turn))
+        self.assertTrue(self.session.finish(turn))
+        self.delete()
+        with self.assertRaises(Unavailable):
+            self.session.begin()
+        self.assertFalse(self.excerpt)
+        self.assertIsNone(self.session.turn)
+
+    def test_stale_startup_position_refused(self):
+        turn = self.start()
+        self.session.close()
+        replacement = ReplySession(self.binding, self.clear, self.clear_excerpt,
+                                   initial_revision=turn.revision)
+        self.delete()
+        with self.assertRaises(Unavailable):
+            replacement.begin()
+        self.assertTrue(replacement.protection_lost)
+
+    def test_timer_cannot_interrupt_busy_or_closed_session(self):
+        turn = self.start()
+        self.assertFalse(self.session.check_idle())
+        self.assertIs(self.session.turn, turn)
+        self.session.close()
+        self.assertFalse(self.session.check_idle())
+        self.assertFalse(self.display(turn))
+        self.assertFalse(self.session.finish(turn))
