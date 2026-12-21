@@ -1,0 +1,15 @@
+*
+!*/
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/REVIEW.md
+!/freya/**/*.py
+!/tests/test_*.py
+!/.github/workflows/tests.yml
+**/__pycache__/
+**/.venv/
+**/data/
+**/profiles/
+**/secrets/
+**/private/
