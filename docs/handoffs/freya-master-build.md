@@ -107,3 +107,6 @@ Read [alternative model architectures](alternative-model-architectures.md). Queu
 
 ## Owner-approved CADground integration (20 December 2026)
 Read [CADground spatial reconstruction](cadground-spatial-reconstruction.md) and reconcile CAD-01–08 with existing vision, engineering, creative and Academy work packages. Use isolated local MCP with scoped permissions and real measured acceptance; no unapproved installation, cloud transfer or production changes.
+
+## Owner-approved Superfluid Defence integration (20 December 2026)
+Read [SFD security monitoring](sfd-security-monitoring.md). Reconcile SFD-01–09 into Security/System Health and distributed-node work packages. Optional isolated local monitoring, deterministic detection and evidence-scoped investigation; preserve existing security and response authority. Synthetic fixtures first; no unapproved live telemetry, installs, external transfers or production changes. Record exact revision, acceptance evidence and blockers; continue existing build.
