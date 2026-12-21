@@ -101,3 +101,6 @@ Return a concise owner report showing what was inspected, built, tested, integra
 
 ## Owner architecture amendment — engineering simulation and compute optimization (20 December 2026)
 Read [engineering simulation and compute optimization](engineering-simulation.md). Reconcile SIM-01–10 into the existing work packages (especially WP-13–17), baseline resource profiling first, optional solver interfaces and measured pilots, no unapproved installs or production changes. Acknowledge exact revision and report actual acceptance evidence and blockers.
+
+## Owner-approved deferred model architecture research (20 December 2026)
+Read [alternative model architectures](alternative-model-architectures.md). Queue ALT-01–09 after current core acceptance; implement optional local providers and benchmark against actual existing models before routing or promotion. No interruption of current build, unapproved installs or production changes.
