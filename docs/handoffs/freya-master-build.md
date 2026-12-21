@@ -98,3 +98,6 @@ Local scoped edits and tests are the assignment. Avoid unrelated refactors. No d
 When a dependency is unavailable, record the exact limitation, finish all independent implementation and tests, and ask only for the minimum missing action. Before any session limit, persist a checkpoint with exact next steps and reproducible commands. Resume from verified state rather than restarting the audit. Do not stop merely because a milestone passed. Continue through the authorized roadmap while useful work is available.
 
 Return a concise owner report showing what was inspected, built, tested, integrated and actually running, what still fails or needs hardware, where to find evidence, how to use the new functionality and how to roll back. Never claim a build is complete while required acceptance tests are missing.
+
+## Owner architecture amendment — engineering simulation and compute optimization (20 December 2026)
+Read [engineering simulation and compute optimization](engineering-simulation.md). Reconcile SIM-01–10 into the existing work packages (especially WP-13–17), baseline resource profiling first, optional solver interfaces and measured pilots, no unapproved installs or production changes. Acknowledge exact revision and report actual acceptance evidence and blockers.
