@@ -1,5 +1,7 @@
 # Freya Foundation 2.0 — master engineering handoff
 
+**Storage priority** — [Measure disk use and rank safe cleanup options](#windows-storage-audit) at the next safe checkpoint, before storage-intensive work. Preserve active jobs and the engineering assignments below.
+
 **Current assignment** — [Verify 14 reported defects and implement all five optimizations](#r86-audit-follow-up-on-the-latest-build) at the next safe checkpoint.
 
 **Assignment for the PC-connected agent** · Review all Freya design material, establish what actually runs, reconcile intended scope, produce a dependency-ordered build plan, then implement and verify Freya. **Continue into working code in the same session.** A report, feature list, new scaffold or passing mocks alone does not complete this assignment.
@@ -155,3 +157,21 @@ Measure the latest baseline first. Implement each change independently or verify
 ### Completion evidence
 
 Run focused regressions, the full locked Windows suite and integrated desktop, mobile, learning and recovery checks. Recheck later worker-offer freshness fixes separately. Track each of the 19 IDs with build revision, affected path, baseline, implementation or existing fix, tests, measured result, rollback and unresolved dependencies. Report failures, skips and unavailable physical tests separately. Save the private results and update the development checkpoint. Keep personal data and raw logs out of public branches. No automatic merge or production rollout.
+
+## Windows storage audit
+
+**Owner-approved scope · 20 December 2026** — Perform a complete read-only audit on the connected Windows workstation. Identify what could safely be removed or moved to the 8 TB HDD while preserving functionality, offline readiness and recovery. This assignment authorizes measurement and recommendations only. Do not delete, move, compress, clear caches, hydrate cloud files, redirect paths, stop services or change settings. Keep the detailed inventory private.
+
+### Measure the actual installation
+
+1. Record timestamp, current build and active workloads. Verify the system volume and identify the intended internal 8 TB HDD by device and volume identity, capacity, filesystem, health and free space. Confirm the drive letter. Flag any uncertainty and avoid assuming an earlier free-space figure is current.
+2. Inventory both volumes with low-impact metadata reads. Include hidden and system allocations where accessible. Reconcile totals against volume use. Report inaccessible, changing or unclassified space separately. Do not follow reparse points, count hard links twice or treat cloud placeholders, sparse files or virtual disk capacity as fully allocated bytes. Respect project privacy restrictions. Never read private conversations, credentials or personal content.
+3. Trace launchers, active processes, service configurations, scheduled jobs, environment references and rollback dependencies. Separate the running Freya installation from development trees, isolated builds, Python environments, recovery copies, logs, checkpoints, VM images, training work, evidence and generated media. Include shared Ollama, Hugging Face, speech, vision and ComfyUI assets wherever stored. Report exclusive, shared and combined unique allocated space by drive. Distinguish other major consumers such as inactive installers, downloads and unrelated applications.
+4. Identify duplicates using file identity and size, then verify hashes only for permitted, stable candidates. Distinguish independent backups from redundant copies. Age or a matching filename alone is insufficient. Protect active builds, unpublished changes, game saves, personal data, models needed offline, recovery keys, working backups and active downloads. Mark uncertain items Keep or Investigate.
+
+### Produce a decision-ready private report
+
+- Rank candidates as Keep, Move to HDD, Remove after approval or Investigate. For each give exact private path, allocated bytes, unique SSD space recoverable, destination and space required, evidence of redundancy or inactivity, dependencies, risk, expected performance impact, verification steps and rollback. Separate Freya savings from unrelated savings. Avoid overlapping estimates.
+- Show current free space and projected free space on both drives for conservative and expanded options. State whether 200–300 GB free on the SSD is achievable safely. Prioritize inactive archives and reproducible artifacts. Keep latency-sensitive workloads on SSD when moving would impair function or responsiveness. Do not promise savings that cannot be verified.
+- For a later approved move, specify supported application settings, a fresh destination, permissions, verified copy, integrity and source-change checks, reversible cutover and fallback before considering removal of originals. Define before-and-after smoke tests for desktop and mobile launch, offline inference, memory and search, speech, generation, playlist learning, jobs, restart and recovery as applicable. Include cold-load and task timing for performance-sensitive candidates. For removal, document a verified restore or regeneration path.
+- Return the private findings and proposed batches for owner review before any cleanup. Report measured scan coverage, exclusions and blockers. If the Windows volumes are unavailable, mark the audit pending and continue other work. Keep raw inventories, personal paths and hardware identifiers out of GitHub. Preserve the 14-defect and five-optimization assignment.
