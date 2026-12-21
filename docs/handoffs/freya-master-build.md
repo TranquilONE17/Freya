@@ -104,3 +104,6 @@ Read [engineering simulation and compute optimization](engineering-simulation.md
 
 ## Owner-approved deferred model architecture research (20 December 2026)
 Read [alternative model architectures](alternative-model-architectures.md). Queue ALT-01–09 after current core acceptance; implement optional local providers and benchmark against actual existing models before routing or promotion. No interruption of current build, unapproved installs or production changes.
+
+## Owner-approved CADground integration (20 December 2026)
+Read [CADground spatial reconstruction](cadground-spatial-reconstruction.md) and reconcile CAD-01–08 with existing vision, engineering, creative and Academy work packages. Use isolated local MCP with scoped permissions and real measured acceptance; no unapproved installation, cloud transfer or production changes.
