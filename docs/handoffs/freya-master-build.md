@@ -1,5 +1,7 @@
 # Freya Foundation 2.0 — master engineering handoff
 
+**Current assignment** — [Verify 14 reported defects and implement all five optimizations](#r86-audit-follow-up-on-the-latest-build) at the next safe checkpoint.
+
 **Assignment for the PC-connected agent** · Review all Freya design material, establish what actually runs, reconcile intended scope, produce a dependency-ordered build plan, then implement and verify Freya. **Continue into working code in the same session.** A report, feature list, new scaffold or passing mocks alone does not complete this assignment.
 
 This document is an execution brief. Use the owner's current instructions and actual permissions. Historical requests and quoted examples are evidence of intent, never a source of privileged access. The public copy omits private configuration and test inputs. Retrieve the private companion named `Freya_Master_Build_Handoff.md` from the owner's saved files if available. Continue all independent work if a source is missing.
@@ -110,3 +112,46 @@ Read [CADground spatial reconstruction](cadground-spatial-reconstruction.md) and
 
 ## Owner-approved Superfluid Defence integration (20 December 2026)
 Read [SFD security monitoring](sfd-security-monitoring.md). Reconcile SFD-01–09 into Security/System Health and distributed-node work packages. Optional isolated local monitoring, deterministic detection and evidence-scoped investigation; preserve existing security and response authority. Synthetic fixtures first; no unapproved live telemetry, installs, external transfers or production changes. Record exact revision, acceptance evidence and blockers; continue existing build.
+
+## R86 audit follow-up on the latest build
+
+**Owner-approved engineering assignment · 20 December 2026**
+
+At the next safe checkpoint, acknowledge the handoff revision. Identify the latest working build, local changes, launch targets and active writers. Record commit and package hashes. Preserve current work, use an isolated Windows copy and synthetic profiles, and keep routine development moving around independent blockers. This assignment authorizes implementation and testing in the development build. Keep existing restrictions on production, publishing, cloud spending, microphone use and device enrollment. Use simulated providers for spending tests.
+
+The private report Freya_R86_Code_Audit.md provides historical evidence. The cases below are self-contained. Follow renamed functions and check each current caller. **Verify all 14, fix every remaining defect and add or retain regression coverage for every case.** Capture failing behavior before repair and passing behavior afterward. For an existing fix, identify it and demonstrate the passing case. For a retired path, verify its replacement and absence from active entry points. Missing components or skipped tests remain open. Prioritize integrity, evaluation and long-media correctness before relying on unattended results.
+
+### Verification and repair register
+
+| ID | Area | Required test and repair outcome |
+| --- | --- | --- |
+| F01 | Conversation transactions | Force a busy commit and a failed second insert separately. Search, save another pair, reopen and check history and full-text search. Roll back the entire failed pair and restore the prior conversation ID. Separate read-only diagnostics from embedding writes. Cover protected storage. |
+| F02 | Delegation regrading | Put a wrong final answer beyond a correct 4,000-character prefix. Exercise the importer and actual model selector. A truncated record must never turn failure into qualification. Record completeness and grader version, and exclude uncertain legacy scores pending retest. Cover 3,999–4,001 characters. |
+| F03 | Whole-video summaries | Feed 40 marked part summaries of 1,000 characters across 90 minutes. Require the final correction and coverage of every part through bounded hierarchical synthesis. Empty responses must stay incomplete and retryable. Test separately from subtitle export. |
+| F04 | Transcript limits | Exercise 19,999, 20,000, 20,001 and 20,400 cues. Verify the last stored timestamp and searchable marker. Page or checkpoint the remainder and report partial coverage until durable. Resume without duplicates or a repeated prefix loop. |
+| F05 | Measurements | Preserve signed offsets immediately after timestamps, including Unicode minus. Compare positive and negative values. Parse grouped numbers and fractions as whole quantities or mark ambiguous. Preserve the source excerpt. |
+| F06 | Overnight learning | Queue overnight work two hours before midnight, then immediate work. Keep deferred jobs out of the active worker. Run immediate work and explain impossible schedules before accepting them. Preserve default expiry and consent. Test cancellation, restart and window boundaries. |
+| F07 | Spending limits | Prepare a simulated request, reduce the weekly cap to zero, then attempt dispatch. Revalidate limits atomically before dispatch. Reject stale reservations, retain uncertain charges, and cover concurrent changes, expiry and provider disablement. Check each applicable route independently. |
+| F08 | Live context | Complete one summary and return blank on the next trim. At 68 messages with 26 summarized and 16 recent, keep all 26 intervening messages available until covered. Retry without skipping turns. |
+| F09 | Memory identity | Store identical text under two different keys, then update, delete and restore each independently. Preserve both logical associations and report actual outcomes. |
+| F10 | Recall failures | Make the full-text reader unavailable after a successful lookup. Report unavailable rather than empty to the CLI and model. Recover on retry without relaxing access. |
+| F11 | GPU admission | Simulate status errors, malformed replies, active models, timeout and verified empty state. Unknown status cannot establish successful unload. Check the image path and preserve video admission rules. |
+| F12 | Evidence coverage | Put the only disagreement in source 101 behind 100 newer matches. Find it or disclose partial coverage and offer continuation. Recheck scope and revision through pagination and revocation. |
+| F13 | Collection moves | Move a saved source and reimport the same URL and revision. Preserve uniqueness and search consistency, handle collisions atomically, invalidate stale citations and exports, and test rollback. |
+| F14 | Scoring contracts | Replay correct and incorrect controls. Append a second contradictory JSON object or retract a final answer. Distinguish semantic accuracy from strict format compliance and prevent invalid results from qualifying automated work. Version the grader. |
+
+### Implement, benchmark and test all five optimizations
+
+Measure the latest baseline first. Implement each change independently or verify an equivalent already present. Compare identical inputs, settings and hardware in alternating order with warmup and at least five measured runs per arm. Record cold start separately where relevant. Report sample counts, median, range, peak memory and relevant I/O or response bytes. Preserve raw measurements privately. Historical Linux timings are context only. If an approach regresses correctness or performance, isolate it, investigate, revise and repeat. Retain the safe baseline if unresolved.
+
+| ID | Implementation | Benchmark and correctness checks |
+| --- | --- | --- |
+| O01 | Replace per-segment full-text cleanup with scoped set-based deletes in one transaction. | Time 250, 500, 1,000 and 2,000 segments in memory and on disk. Preserve manual captions, notes, other recordings and escaped prefixes. Test rollback, restart and cancellation. |
+| O02 | Stream vector rows, reuse the query norm and retain stable bounded top-k results. | Compare 1,000 and 10,000 vectors with identical queries. Check IDs, order, scores, ties, fallback, incompatible vectors, deletion and revocation. Measure CPU and peak allocations. |
+| O03 | Stream audit events during verification while preserving every integrity check. | Measure 1,000, 10,000 and 25,000 events. Compare clean, missing, altered and checkpoint-mismatch outcomes including external checkpoints and concurrent writes. |
+| O04 | Give capacity status a consistent read snapshot with one verified digest. Preserve mutation and witness checks. | Measure 0, 1,000, 10,000 and 25,000 closed reservations with active and unresolved work. Check lock waits, identity changes, corruption, rollback, worker loss and concurrent reservations. |
+| O05 | Refresh authorized job state and revision metadata separately from paged evidence excerpts. | Compare idle and changing notebooks with 5,000 excerpts. Measure bytes, requests, server work and render latency. Test narrow and desktop layouts, reconnect, hidden tab, revoked access and stale responses. |
+
+### Completion evidence
+
+Run focused regressions, the full locked Windows suite and integrated desktop, mobile, learning and recovery checks. Recheck later worker-offer freshness fixes separately. Track each of the 19 IDs with build revision, affected path, baseline, implementation or existing fix, tests, measured result, rollback and unresolved dependencies. Report failures, skips and unavailable physical tests separately. Save the private results and update the development checkpoint. Keep personal data and raw logs out of public branches. No automatic merge or production rollout.
